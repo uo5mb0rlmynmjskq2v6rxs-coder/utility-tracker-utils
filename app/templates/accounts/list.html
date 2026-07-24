@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-4"><div><h1 class="h3">Utility Accounts</h1><p class="text-secondary">Providers, meters, and account identifiers.</p></div><a class="btn btn-primary" href="/accounts/new">Add account</a></div>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table mb-0 align-middle">
+<thead><tr><th>Provider</th><th>Type</th><th>Property</th><th>Account</th><th>Unit</th><th></th></tr></thead><tbody>
+{% for a in accounts %}<tr><td><strong>{{ a.provider }}</strong></td><td>{{ a.utility_type }}</td><td>{{ a.property.name }}</td><td>{{ a.account_number or "—" }}</td><td>{{ a.unit or "—" }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="/accounts/{{a.id}}/edit">Edit</a>
+<form class="d-inline" method="post" action="/accounts/{{a.id}}/delete" onsubmit="return confirm('Delete this account?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="text-center py-5 text-secondary">No accounts yet.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

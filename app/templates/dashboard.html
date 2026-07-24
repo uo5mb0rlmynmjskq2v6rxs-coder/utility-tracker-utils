@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3">Dashboard</h1><p class="text-secondary mb-4">Overview of your utility data.</p>
+<div class="row g-3">
+{% for label,value,icon in [
+('Properties',counts.properties,'houses'),
+('Utility accounts',counts.accounts,'receipt'),
+('Bills',counts.bills,'file-earmark-text')] %}
+<div class="col-md-4"><div class="metric"><div><small>{{ label }}</small><strong>{{ value }}</strong></div><i class="bi bi-{{ icon }}"></i></div></div>
+{% endfor %}
+</div>
+<div class="card shadow-sm mt-4"><div class="card-body">
+<strong>Recent bills</strong><p class="text-secondary mb-0 mt-2">Bill entry will be added in Sprint 2.</p>
+</div></div>{% endblock %}

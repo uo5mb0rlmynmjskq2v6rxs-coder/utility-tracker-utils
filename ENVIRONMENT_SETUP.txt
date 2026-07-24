@@ -1,0 +1,9 @@
+The file named .env.example is hidden by default on macOS and some file managers.
+A visible duplicate named env.example is included.
+
+On Unraid, create the required .env file with:
+
+  cd /mnt/user/appdata/utility-tracker/compose
+  cp env.example .env
+
+Then edit .env and replace CHANGE_THIS_TO_A_LONG_RANDOM_PASSWORD.

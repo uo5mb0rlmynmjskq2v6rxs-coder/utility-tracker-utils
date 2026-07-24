@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block guest %}
+<div class="login"><div class="card shadow-sm"><div class="card-body p-4">
+<h1 class="h4">Utility Tracker</h1><p class="text-secondary">Sign in to continue.</p>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" action="/login">
+<label class="form-label">Username or email</label><input class="form-control mb-3" name="login_name" required autofocus>
+<label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" required>
+<button class="btn btn-primary w-100">Log in</button></form>
+</div></div></div>{% endblock %}

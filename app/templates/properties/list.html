@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-4"><div><h1 class="h3">Properties</h1><p class="text-secondary">Homes and buildings.</p></div><a class="btn btn-primary" href="/properties/new">Add property</a></div>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table mb-0 align-middle">
+<thead><tr><th>Name</th><th>Address</th><th>Accounts</th><th>Status</th><th></th></tr></thead><tbody>
+{% for p in properties %}<tr><td><strong>{{ p.name }}</strong></td><td>{{ p.address or "—" }}</td><td>{{ p.utility_accounts|length }}</td><td>{{ "Active" if p.active else "Inactive" }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="/properties/{{p.id}}/edit">Edit</a>
+<form class="d-inline" method="post" action="/properties/{{p.id}}/delete" onsubmit="return confirm('Delete this property?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="text-center py-5 text-secondary">No properties yet.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h3">{{ "Edit" if account else "Add" }} utility account</h1>
+<div class="card shadow-sm form-card mt-4"><div class="card-body p-4">
+{% if not properties %}<div class="alert alert-warning">Create a property first.</div><a class="btn btn-primary" href="/properties/new">Create property</a>
+{% else %}<form method="post" action="{{ '/accounts/' ~ account.id ~ '/edit' if account else '/accounts/new' }}">
+<label class="form-label">Property</label><select class="form-select mb-3" name="property_id">{% for p in properties %}<option value="{{p.id}}" {{'selected' if account and account.property_id==p.id else ''}}>{{p.name}}</option>{% endfor %}</select>
+<label class="form-label">Provider</label><input class="form-control mb-3" name="provider" value="{{account.provider if account else ''}}" required>
+<label class="form-label">Utility type</label><select class="form-select mb-3" name="utility_type">{% for t in types %}<option {{'selected' if account and account.utility_type==t else ''}}>{{t}}</option>{% endfor %}</select>
+<label class="form-label">Account number</label><input class="form-control mb-3" name="account_number" value="{{account.account_number if account and account.account_number else ''}}">
+<label class="form-label">Meter number</label><input class="form-control mb-3" name="meter_number" value="{{account.meter_number if account and account.meter_number else ''}}">
+<label class="form-label">Usage unit</label><input class="form-control mb-3" name="unit" value="{{account.unit if account and account.unit else ''}}" placeholder="kWh, gallons">
+{% if account %}<label><input type="checkbox" name="active" {{'checked' if account.active else ''}}> Active</label><br><br>{% endif %}
+<button class="btn btn-primary">Save</button> <a class="btn btn-outline-secondary" href="/accounts">Cancel</a>
+</form>{% endif %}</div></div>{% endblock %}
